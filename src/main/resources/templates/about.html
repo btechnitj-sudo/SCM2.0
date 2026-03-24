@@ -1,21 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" th:replace="~{base ::parent(~{::#content},~{::title},~{::script})}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>About Page</title>
 </head>
 <body>
-
-    <h1>This is about page</h1>
-    <hr>
-    <!-- using fragment -->
-
-    <div class="host-tag"  th:replace="~{base::parent('one','two')}">
-
-        
-
-
+    <div id="content">
+        <h1>Welcome to about page</h1>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Qui, architecto.</p>
     </div>
+    <script>console.log("page loading")</script>
 </body>
 </html>

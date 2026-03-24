@@ -1,0 +1,9 @@
+<div th:fragment="messagebox(appMessage)"
+     th:if="${appMessage != null && appMessage.content != null && !appMessage.content.isEmpty()}"
+     class="p-4 mb-4 text-sm rounded-base border"
+     th:classappend="${appMessage.type.name() == 'SUCCESS'} ? ' text-green-800 bg-green-50 border-green-300' :
+                     (${appMessage.type.name() == 'ERROR'} ? ' text-red-800 bg-red-50 border-red-300' :
+                     ' text-blue-800 bg-blue-50 border-blue-300')"
+     role="alert">
+    <p th:text="${appMessage.content}"></p>
+</div>

@@ -1,0 +1,87 @@
+<nav data-th-fragment="user-navbar"
+  class="bg-neutral-primary shadow fixed w-full z-20 top-0 inset-s-0 border-b border-default  sm:pl-64">
+  <div class=" flex flex-wrap items-center justify-between  p-4">
+
+    <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" class="text-heading bg-transparent box-border border border-transparent hover:bg-neutral-secondary-medium focus:ring-4 focus:ring-neutral-tertiary font-medium leading-5 rounded-base ms-3 mt-3 text-sm p-2 focus:outline-none inline-flex sm:hidden">
+   <span class="sr-only">Open sidebar</span>
+   <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/>
+   </svg>
+</button>
+    
+    <a href="https://flowbite.com/" 
+    class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img data-th-src="@{/images/logo.png}" 
+      class="h-7" 
+      alt="Flowbite Logo" />
+      <span class="self-center text-xl text-heading font-semibold whitespace-nowrap">SCM2.0</span>
+    </a>
+
+
+   
+    <!-- RIGHT SIDE: User Buttons + Mobile Menu Toggle -->
+    <!-- FIX 1: Simplified spacing to use ONLY 'gap-2' -->
+    <div class="flex items-center gap-2 md:order-2">
+        <a data-th-href="@{'/user/profile'}" type="button" class="hidden md:flex text-white bg-green-700 hover:bg-green-800 font-medium rounded-lg text-sm px-3 py-2 text-center">
+            <span data-th-text="${loggedInUser.name}"></span>
+        </a>
+        <!-- FIX 2: Removed ml-4, as 'gap-2' on the parent handles it -->
+        <a data-th-href="@{'/logout'}" type="button" class="hidden md:flex text-white bg-red-700 hover:bg-red-800 font-medium rounded-lg text-sm px-3 py-2 text-center">
+            Logout
+        </a>
+          
+        <button 
+        id="theme-change-button" class="bg-gray-200 px-3 py-2 rounded-lg dark:text-white dark:bg-gray-600 ml-4"><i class="fa-solid fa-circle-half-stroke"></i><span>Light</span></button>
+        
+        
+
+        
+      <button data-collapse-toggle="navbar-cta" type="button"
+        class="inline-flex items-center p-2 w-9 h-9 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
+        aria-controls="navbar-cta" aria-expanded="false">
+        
+        <span class="sr-only">Open main menu</span>
+        <svg class="w-6 h-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+          viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- main menu -->
+    <div class="items-centerjustify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-cta">
+      <ul
+        class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+        <li>
+          <a href="#" data-th-href="@{'/home'}" class="block py-2 px-3 text-white bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0"
+            aria-current="page">Home</a>
+        </li>
+        <li>
+          <a href="#" data-th-href="@{'/about'}"
+            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">About</a>
+        </li>
+        <li>
+          <a href="#" data-th-href="@{'/services'}"
+            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Services</a>
+        </li>
+        <li>
+          <a href="#" data-th-href="@{'/contact'}"
+            class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Contact</a>
+        </li>
+
+       <li>
+ <a  data-th-href="@{'/user/profile'}" type="button" class="md:hidden text-white bg-green-700 hover:bg-green-800 font-medium rounded-lg text-sm px-3 py-2 text-center">
+            <span data-th-text="${loggedInUser.name}"></span>
+        </a>
+        </li>
+
+        <li>
+        <!-- FIX 2: Removed ml-4, as 'gap-2' on the parent handles it -->
+        <a data-th-href="@{'/logout'}" type="button" class="md:hidden text-white bg-red-700 hover:bg-red-800 font-medium rounded-lg text-sm px-3 py-2 text-center">
+            Logout
+        </a>
+      </li>
+      </ul>
+    </div>
+  </div>
+</nav>

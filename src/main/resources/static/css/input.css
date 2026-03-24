@@ -1,2 +1,63 @@
 @import "tailwindcss";
 /* @source "../../templates"; */
+/* @import "flowbite/dist/flowbite.css";  */
+
+/* Enable dark mode variant */
+@variant dark (&:where(.dark, .dark *));
+
+/* Custom theme for your design system */
+@theme {
+  /* Colors (fg-brand now dark for contrast) */
+  --color-brand: #3b82f6;
+  --color-brand-strong: #2563eb;
+  --color-brand-medium: #60a5fa;
+  --color-fg-brand: #1e40af;  /* Dark blue—change if your brand is different */
+
+  --color-neutral-primary: #ffffff;
+  --color-neutral-secondary-soft: #f1f5f9;
+  --color-neutral-tertiary: #e2e8f0;
+
+  --color-heading: #111827;  /* Dark for other links */
+  --color-body: #4b5563;
+  --color-default: #e5e7eb;
+  --color-default-dark: #111827; /* <--- ADD THIS LINE */
+
+  --radius-base: 0.25rem;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --color-gray-50: oklch(98.5% 0.002 247.839);
+  --color-gray-100: oklch(96.7% 0.003 264.542);
+  --color-gray-200: oklch(92.8% 0.006 264.531);
+  --color-gray-300: oklch(87.2% 0.009 264.512);
+  --color-gray-400: oklch(70.7% 0.022 264.392);
+  --color-gray-500: oklch(55.1% 0.033 264.364);
+  --color-gray-600: oklch(43.9% 0.038 264.378);
+  --color-gray-700: oklch(37.3% 0.044 264.381);
+  --color-gray-800: oklch(27.8% 0.033 256.848);
+  --color-gray-900: oklch(20.5% 0.033 256.848);
+  --color-white: #fff;
+  --color-black: #000;
+  --color-blue-600: oklch(54.6% 0.245 262.881);
+  --color-blue-700: oklch(48.8% 0.243 264.376);
+  /* ✅ Add dark mode colors */
+  --color-neutral-primary-dark: #1f2937;
+  --color-neutral-secondary-soft-dark: #374151;
+  --color-heading-dark: #f9fafb;
+  --color-body-dark: #d1d5db;
+}
+
+/* Apply dark mode styles */
+.dark {
+  --color-neutral-primary: var(--color-neutral-primary-dark);
+  --color-neutral-secondary-soft: var(--color-neutral-secondary-soft-dark);
+  --color-heading: var(--color-heading-dark);
+  --color-body: var(--color-body-dark);
+  --color-default: var(--color-default-dark); /* Added */
+}
+
+
+/* Add this to ensure the background changes globally */
+/* @layer base {
+  body {
+    @apply bg-neutral-primary text-body;
+  }
+} */

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base ::parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+</head>
+<body>
+    <div id="content">
+       
+      <div class="grid grid-cols-12">
+      <div class="col-span-4 md:col-span-2 lg:col-span-3 xl:col-span-4"></div>
+        <div class="col-span-12 md:col-span-8 lg:col-span-6 xl:col-span-4">
+
+
+<div  class="bg-neutral-primary-soft block w-full p-6  border border-gray-300 border-t-10 border-t-blue-700 rounded-base shadow-xs hover:bg-neutral-secondary-medium mt-2">
+  <!-- success/error message here -->
+    <!-- <div data-th-if=""="${appMessage}"
+         th:replace="~{message :: messagebox(${appMessage})}">
+    </div> -->
+ <!-- Message box - only appears when appMessage has content -->
+  <div th:replace="~{message :: messagebox(${appMessage})}"></div>
+
+    <h5 class="mb-1 mt-[-1rem] text-2xl font-semibold tracking-tight text-heading leading-8">Signup Here</h5>
+    <p class="text-body">Start managing contacts on cloud...</p>
+
+    
+<!-- this is form -->
+<form data-th-action="@{do-register}" 
+data-th-object="${userForm}"
+method="post"
+ class="max-w-sm mx-auto mt-3"
+ novalidate>
+
+    <!-- Name field -->
+  <div class="mb-1">
+    <label for="name-alternative" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+    <input type="text" 
+    id="name"
+    data-th-field="*{name}"
+     class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body" placeholder="Enter here" required />
+
+     <p 
+     data-th-if="${#fields.hasErrors('name')}"
+     data-th-errors="*{name}"
+     class="text-red-600 px-1 py-1">User is required</p>
+         
+  </div>
+ <!-- Email field -->
+<div class="mb-1">
+    <label for="email-alternative" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
+    <input type="email" 
+    id="email" 
+     data-th-field="*{email}"
+    class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body" placeholder="name@flowbite.com" required />
+     <p 
+     data-th-if="${#fields.hasErrors('email')}"
+     data-th-errors="*{email}"
+     class="text-red-600 px-1 py-1">User is required</p>
+  </div>
+
+  <!-- Password field -->
+
+  <div class="mb-1">
+    <label for="password-alternative" class="block mb-2.5 text-sm font-medium text-heading">Password</label>
+    <input type="password"
+     id="password" 
+      data-th-field="*{password}"
+     class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body" placeholder="••••••••" required />
+      <p 
+     data-th-if="${#fields.hasErrors('password')}"
+     data-th-errors="*{password}"
+     class="text-red-600 px-1 py-1">User is required</p>
+  </div>
+
+  <!-- Phone No Field field -->
+
+  <div class="mb-1">
+    <label for="phone-alternative" class="block mb-2.5 text-sm font-medium text-heading">Contact Number</label>
+    <input type="text" 
+     id="phoneno" 
+     data-th-field="*{phoneno}"
+     class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow placeholder:text-body" placeholder="878988..." required />
+      <p 
+     data-th-if="${#fields.hasErrors('phoneno')}"
+     data-th-errors="*{phoneno}"
+     class="text-red-600 px-1 py-1">User is required</p>
+  </div>
+
+  <!-- about text area -->
+
+<label for="message" class="block mb-1 text-sm font-medium text-heading">Your message</label>
+<textarea 
+id="about"
+data-th-field="*{about}" rows="2" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write your thoughts here..."></textarea>
+ <p 
+     data-th-if="${#fields.hasErrors('about')}"
+     data-th-errors="*{about}"
+     class="text-red-600 px-1 py-1">User is required</p>
+
+
+
+  <!-- <div class="flex items-start mb-3">
+    <label for="remember-alternative" class="flex items-center h-5">
+      <input id="remember-alternative" type="checkbox" value="" class="w-4 h-4 border border-default-medium rounded-xs bg-neutral-secondary-medium focus:ring-2 focus:ring-brand-soft" required />
+      <p class="ms-2 text-sm font-medium text-heading select-none">I agree with the <a href="#" class="text-fg-brand hover:underline">terms and conditions</a>.</p>
+    </label>
+  </div> -->
+  <div class="mt-3 flex justify-center gap-3">
+  <button type="submit" class="text-white  bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Signup</button>
+ 
+ 
+  <button type="reset" class="text-white  bg-orange-600 box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">Reset</button>
+  </div>
+  
+</form>
+
+
+        </div>
+</div>
+      </div>  
+      </div>
+
+    <script>console.log("page loading")</script>
+</body>
+</html>

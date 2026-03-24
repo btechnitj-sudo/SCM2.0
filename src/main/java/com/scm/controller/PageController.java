@@ -7,6 +7,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class PageController {
 
+    @GetMapping("/")
+    public String index(){
+        return "redirect:/home";
+    }
+
     @GetMapping("/home")
     public String home(Model model){
         System.out.println("Home page");
@@ -33,5 +38,28 @@ public class PageController {
         System.out.println("About page loading");
         return "services";
     }
+
+    
+    @GetMapping("/contact")
+    public String contact(){
+        System.out.println("About page loading");
+        return "contact";
+    }
+    
+    
+    @GetMapping("/login")
+    public String login(){
+        System.out.println("About page loading");
+        return "login";
+
+        
+    }
+
+    
+    // @GetMapping("/register")
+    // public String register(){
+    //     System.out.println("About page loading");
+    //     return "register";
+    // }
     
 }

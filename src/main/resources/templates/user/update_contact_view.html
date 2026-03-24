@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base ::parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Contact</title>
+     
+</head>
+<body>
+
+    <div id="content">
+
+        <!-- sidebar -->
+<!-- user is logged in:sidebar -->
+ <div th:if="${loggedInUser}">
+    <div data-th-replace="~{user/sidebar::sidebar}"></div>
+ </div>
+
+    <div  class="sm:ml-64 pt-20" style="height:1000px">
+<div class="grid grid-cols-12">
+    <div class="col-span-3"></div>
+        <div class="col-span-12 md:col-span-6 border">
+        
+
+        <div class="card bg-neutral-primary-soft block  p-6 border border-default rounded-base shadow-xs">
+             <div th:replace="~{message :: messagebox(${appMessage})}"></div>
+          <h1 class="text-2xl font-semibold">Update Contact</h1>
+           
+
+
+            <!-- form -->
+<!-- <form action="" class="mt-5"
+
+data-th-action="@{/user/contact/update/{id}(id=${contact.id})}"
+data-th-object="${contactForm}"
+method="post"
+enctype="multipart/form-data"
+> -->
+<form 
+    class="mt-5"
+    data-th-action="@{/user/contact/update/{id}(id=${contactId})}"
+    data-th-object="${contactForm}"
+    method="post"
+    enctype="multipart/form-data"
+>
+
+
+    <!-- name -->
+                <div class="mb-3">
+
+                <label for="input-group-1" class="block mb-2.5 text-sm font-medium text-heading">Contact Name</label>
+<div class="relative">
+  <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+     <i class="fa-solid fa-user text-gray-500"></i>
+  </div>
+   <input 
+    type="text" 
+   
+    data-th-field="*{name}"
+    
+    class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-default-medium dark:border-gray-600 text-heading dark:text-white text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body dark:placeholder:text-blue-500" 
+    placeholder="name"
+  >
+
+
+</div>
+<p 
+     data-th-if="${#fields.hasErrors('name')}"
+     data-th-errors="*{name}"
+     class="text-red-600 px-1 py-1">User is required</p>
+            </div>
+
+            <!-- email -->
+                         <div class="mb-3">
+
+                <label for="input-group-1" class="block mb-2.5 text-sm font-medium text-heading">Contact Email</label>
+<div class="relative">
+  <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+     <i class="fa-solid fa-envelope text-gray-500"></i>
+  </div>
+   <input 
+    type="text" 
+     
+     data-th-field="*{email}"
+    class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-default-medium dark:border-gray-600 text-heading dark:text-white text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body dark:placeholder:text-blue-500" 
+    placeholder="example@gmail.com"
+  >
+
+</div>
+<p 
+     data-th-if="${#fields.hasErrors('email')}"
+     data-th-errors="*{email}"
+     class="text-red-600 px-1 py-1">User is required</p>
+            </div>
+              <!-- phone no -->
+                         <div class="mb-3">
+
+                <label for="input-group-1" class="block mb-2.5 text-sm font-medium text-heading">Contact Phone No</label>
+<div class="relative">
+  <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+     <i class="fa-solid fa-phone text-gray-500"></i>
+  </div>
+   <input 
+    type="text" 
+     data-th-field="*{phoneNumber}"
+    class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-default-medium dark:border-gray-600 text-heading dark:text-white text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body dark:placeholder:text-blue-500" 
+    placeholder="9877552679"
+  >
+
+</div>
+<p 
+     data-th-if="${#fields.hasErrors('phoneNumber')}"
+     data-th-errors="*{phoneNumber}"
+     class="text-red-600 px-1 py-1">User is required</p>
+            </div>
+
+ <!-- address -->
+                         <div class="mb-3">
+                          
+<label for="message" class="block mb-2.5 text-sm font-medium text-heading">Contact Address</label>
+<textarea  data-th-field="*{address}" rows="4" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write your thoughts here..."></textarea>
+</div>  
+<p 
+     data-th-if="${#fields.hasErrors('address')}"
+     data-th-errors="*{address}"
+     class="text-red-600 px-1 py-1">User is required</p>
+
+
+              <!-- Description -->
+                         <div class="mb-3">
+                          
+<label for="message" class="block mb-2.5 text-sm font-medium text-heading">Contact Description</label>
+<textarea  data-th-field="*{description}" rows="4" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write your thoughts here..."></textarea>
+</div>  
+
+<!-- image upload -->
+ <!-- <div class="mb-3">
+<label class="block mb-2.5 text-sm font-medium text-heading" for="file_input">Contact Image</label>
+<input 
+data-th-field="*{contactImage}"
+class="cursor-pointer bg-gray-200 border-gray-500 text-gray-900 text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body" id="file_input" type="file">
+</div> -->
+<div class="mb-3">
+<label class="block mb-2.5 text-sm font-medium text-heading" for="file_input">Contact Image</label>
+<input 
+id="image_file_input"
+data-th-field="*{contactImage}"
+class="cursor-pointer bg-gray-200 border-gray-500 text-gray-900 text-sm rounded-base focus:ring-brand focus:border-brand block w-full shadow-xs placeholder:text-body file:bg-black file:text-white file:border-0 file:px-6 file:py-2 file:mr-4 file:cursor-pointer file:rounded-base hover:file:bg-gray-800"
+type="file">
+
+ 
+
+<!-- <img class="max-h-52 mx-auto rounded -ld shadow m-3" src="" id="upload_image_preview" alt=""> -->
+
+ <img
+ data-th-src="*{picture}"
+ id="upload_image_preview" class=" mt-4 w-64 h-auto border rounded shadow-sm"  alt="Image Preview" />
+</div>
+
+
+<!-- Favourite Checkbox -->
+<div class="mb-3">
+  <div class="flex items-center">
+    <input 
+       data-th-field="*{favourite}"
+      type="checkbox" 
+      class="w-4 h-4   text-blue-600 bg-gray-100 border-2 border-gray-400   rounded focus:ring-brand dark:bg-gray-800 dark:border-gray-600"
+    >
+    <label for="favourite" class="ms-2 text-sm font-medium text-heading dark:text-white">
+      Is this your favourite contact?
+    </label>
+  </div>
+</div>
+<!-- social links -->
+ <div class="flex space-x-3 ">
+    <div  class="w-full">
+ <!-- facebook link -->
+                         <div class="mb-3">
+
+<div class="relative">
+  <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+     <i class="fa-solid fa-earth-americas text-gray-500"></i>
+  </div>
+   <input 
+    type="text" 
+     data-th-field="*{websiteLink}"
+    class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-default-medium dark:border-gray-600 text-heading dark:text-white text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body dark:placeholder:text-blue-500" 
+    placeholder="abcfacebook.com"
+  >
+
+</div>
+            </div>
+
+    </div>
+
+    <div class="w-full">
+<!-- linkedIn link -->
+                         <div class="mb-3">
+
+<div class="relative">
+  <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+     <i class="fa-brands fa-linkedin-in text-gray-500"></i>
+  </div>
+   <input 
+    type="text" 
+     data-th-field="*{linkedInLink}"
+    class="block w-full ps-9 pe-3 py-2.5 bg-gray-50 dark:bg-gray-800 border border-default-medium dark:border-gray-600 text-heading dark:text-white text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body dark:placeholder:text-blue-500" 
+    placeholder="abclinkedIn.com"
+  >
+
+</div>
+            </div>
+
+    </div>
+
+    </div>
+
+
+ <div class="button-container text-center space-x-3 ">
+    <button type="submit" class="px-3 py-2 rounded bg-black text-white">Update Contact</button>
+    <button type="reset" class="px-3 py-2 rounded bg-blue-600 text-white">Reset</button>
+ </div>
+</form>
+            <div>
+                
+            </div>
+        </div>
+        </div>
+    </div>
+    
+
+</div>
+</div>
+</div>
+<script data-th-src="@{'/js/admin.js'}"></script>
+    <script>console.log("this is profile page")</script>
+</body>
+</html>

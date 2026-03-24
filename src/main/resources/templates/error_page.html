@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification Failed</title>
+</head>
+<body>
+<div id="content">
+    <section class="min-h-[85vh] flex items-center justify-center bg-gradient-to-br from-red-50 via-white to-orange-50 px-4 py-10">
+        <div class="w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-gray-100 p-8 sm:p-10 text-center">
+            
+            <!-- Icon -->
+            <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-red-100 shadow-md">
+                <svg class="h-10 w-10 text-red-500" fill="none" stroke="currentColor" stroke-width="2"
+                     viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 9v3.75m0 3.75h.008v.008H12v-.008z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+                </svg>
+            </div>
+
+            <!-- Badge -->
+            <div class="mt-5 inline-flex items-center rounded-full bg-red-100 px-4 py-1 text-sm font-semibold text-red-600">
+                Verification Failed
+            </div>
+
+            <!-- Heading -->
+            <h1 class="mt-5 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                Email not verified
+            </h1>
+
+            <!-- Message -->
+            <p class="mt-4 text-base leading-7 text-gray-600">
+                Something went wrong while verifying your email address.
+                The verification link may be invalid, expired, or already used.
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a  data-th-href="@{'/home'}" href="/"
+                   class="inline-flex w-full sm:w-auto justify-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    Go to Home
+                </a>
+
+                <a  th:href="@{/auth/resend-verification(token=${param.token})}"
+                   class="inline-flex w-full sm:w-auto justify-center rounded-xl border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300">
+                    Resend Verification
+                </a>
+            </div>
+
+            <!-- Footer Note -->
+            <p class="mt-6 text-sm text-gray-500">
+                If the problem continues, please request a new verification email or contact support.
+            </p>
+        </div>
+    </section>
+</div>
+
+<script>
+    console.log("Email verification failed page loaded");
+</script>
+</body>
+</html>
